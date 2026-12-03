@@ -88,3 +88,48 @@ test('forgot password never reveals whether an account exists', async ({ page })
   await page.getByRole('button', { name: 'Email me a reset link' }).click();
   await expect(page.getByText(/If an account exists/)).toBeVisible();
 });
+
+test.describe(() => {
+  // Page loads must reach page.route, not the app's service worker.
+  test.use({ serviceWorkers: 'block' });
+
+  test('a link prefetch still in flight when you sign out does not sign you back in', async ({ page }) => {
+    const email = uniqueEmail('prefetch');
+    await signUpShop(page, { shop: 'Prefetch Dairy', email, password: 'prefetch-password-1' });
+
+    // Hold every prefetch until sign-out has cleared the cookie. The request was
+    // made while signed in (it carries the old cookie) but is answered after:
+    // the slow-network race that used to sign people straight back in.
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    let heldCount = 0;
+    const isPrefetch = (r: { headers(): Record<string, string> }) => r.headers()['next-router-prefetch'] === '1';
+    await page.route('**/*', async (route) => {
+      if (!isPrefetch(route.request())) return route.fallback();
+      heldCount += 1;
+      await gate;
+      await route.continue().catch(() => {}); // the page may have moved on
+    });
+    await page.evaluate(() => {
+      void fetch('/staff', { headers: { 'next-router-prefetch': '1', rsc: '1' } }).catch(() => {});
+    });
+    await expect.poll(() => heldCount).toBeGreaterThan(0);
+
+    // Let it through, and land, after the sign-out response but before the page
+    // leaves for /login (once it leaves, its fetches are cancelled).
+    await page.route(/\/login(\?|$)/, async (route) => {
+      if (route.request().isNavigationRequest()) {
+        const landed = page.waitForEvent('requestfinished', isPrefetch);
+        release();
+        await landed;
+      }
+      return route.fallback();
+    });
+    await signOut(page);
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+
+    await page.goto('/');
+    await expect(page).toHaveURL(/\/login/);
+    expect((await page.context().cookies()).some((c) => c.name.includes('authjs.session-token'))).toBe(false);
+  });
+});
