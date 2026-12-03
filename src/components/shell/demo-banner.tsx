@@ -1,6 +1,5 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { signIn } from 'next-auth/react';
@@ -22,7 +21,6 @@ const ROLES: { role: Role; hint: string }[] = [
  * what the current role can and can't do.
  */
 export function DemoBanner({ role, hoursLeft }: { role: Role; hoursLeft: number }) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
 
@@ -39,8 +37,9 @@ export function DemoBanner({ role, hoursLeft }: { role: Role; hoursLeft: number 
         setError('Could not switch. Please try again.');
         return;
       }
-      router.push(homeFor(next));
-      router.refresh();
+      // A full page load, like signing out: it cancels any request still in
+      // flight as the old login and drops pages the router cached for that role.
+      window.location.assign(homeFor(next));
     });
 
   return (
