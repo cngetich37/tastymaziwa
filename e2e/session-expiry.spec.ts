@@ -21,7 +21,7 @@ test('an idle session expires and asks you to sign in again', async ({ page, con
 
 test('activity keeps the session alive past the idle timeout', async ({ page }) => {
   await signInWithPassword(page, E2E_OWNER.email, E2E_OWNER.password);
-  // Navigate every 2s for ~2x the idle timeout: each request slides the expiry.
+  // Tap through the app every 2s for ~2x the idle timeout: activity keeps the session alive.
   for (let elapsed = 0; elapsed < EXPIRY_IDLE_SECONDS * 2000; elapsed += 2000) {
     await page.waitForTimeout(2000);
     await page.getByRole('link', { name: elapsed % 4000 ? 'Today' : 'Sales' }).first().click();

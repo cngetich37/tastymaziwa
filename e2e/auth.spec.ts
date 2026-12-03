@@ -90,6 +90,29 @@ test('forgot password never reveals whether an account exists', async ({ page })
 });
 
 test.describe(() => {
+  // Page loads must reach the network, not the app's service worker, to show their headers.
+  test.use({ serviceWorkers: 'block' });
+
+  test('only page loads refresh the session cookie, never requests the page makes itself', async ({ page }) => {
+    // A late answer to a request sent as the old login must not be able to
+    // overwrite the cookie after a sign-out or a demo role switch.
+    await page.goto('/login');
+    await page.getByRole('button', { name: 'Try the demo as Owner' }).click();
+    await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible({ timeout: 30_000 });
+    const setsSession = async (res: { allHeaders(): Promise<Record<string, string>> } | null) =>
+      ((await res?.allHeaders())?.['set-cookie'] ?? '').includes('authjs.session-token');
+
+    expect(await setsSession(await page.goto('/sales'))).toBe(true);
+
+    const fetched = page.waitForResponse((r) => r.url().includes('/close') && r.request().resourceType() === 'fetch');
+    await page.evaluate(() => {
+      void fetch('/close?_rsc=probe', { headers: { rsc: '1', 'next-router-prefetch': '1' } });
+    });
+    expect(await setsSession(await fetched)).toBe(false);
+  });
+});
+
+test.describe(() => {
   // Page loads must reach page.route, not the app's service worker.
   test.use({ serviceWorkers: 'block' });
 

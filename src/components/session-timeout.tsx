@@ -5,14 +5,18 @@ import { signOut } from 'next-auth/react';
 import { toast } from '@/hooks/use-toast';
 
 const ACTIVITY_EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
-/** Refresh the server session at most this often while the user is active. */
+/**
+ * Refresh the server session at most this often while the user is active
+ * (more often for short idle timeouts). Page loads also refresh it, but
+ * in-app navigation doesn't: the proxy only re-issues the cookie on page loads.
+ */
 const KEEPALIVE_MS = 60_000;
 const WARNING_MS = 60_000;
 
 /**
  * Mirrors the server's idle timeout in the browser:
- * - activity (taps, typing) keeps the server session alive, even on screens
- *   that don't make requests, by touching /api/auth/session (which re-issues
+ * - activity (taps, typing) keeps the server session alive by touching
+ *   /api/auth/session (which re-issues
  *   the cookie with a fresh expiry);
  * - after `idleSeconds` without activity it signs the session out and sends
  *   the user to the sign-in page, so an unattended phone doesn't keep showing
@@ -28,6 +32,7 @@ export function SessionTimeout({ idleSeconds }: { idleSeconds: number }) {
 
   useEffect(() => {
     const idleMs = idleSeconds * 1000;
+    const keepAliveMs = Math.min(KEEPALIVE_MS, idleMs / 4);
     // Page load itself just refreshed the server session.
     lastActivity.current = Date.now();
     lastKeepAlive.current = Date.now();
@@ -36,7 +41,7 @@ export function SessionTimeout({ idleSeconds }: { idleSeconds: number }) {
       const now = Date.now();
       lastActivity.current = now;
       warned.current = false;
-      if (now - lastKeepAlive.current > KEEPALIVE_MS) {
+      if (now - lastKeepAlive.current > keepAliveMs) {
         lastKeepAlive.current = now;
         fetch('/api/auth/session', { cache: 'no-store' }).catch(() => {});
       }
