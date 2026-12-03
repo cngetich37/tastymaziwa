@@ -4,7 +4,6 @@
  * Sign-in itself goes through Auth.js (`signIn('password' | 'email-code')`).
  * Responses never reveal whether an email is registered.
  */
-import { z } from 'zod';
 import { definePublicAction } from '@/server/action';
 import { startDemo } from '@/server/demo/demo';
 import { isDemoShop } from '@/server/demo/guard';
@@ -20,13 +19,14 @@ import {
   requestCodeSchema,
   resetPasswordSchema,
   signupSchema,
+  startDemoSchema,
 } from '@/lib/validation';
 
 const TOO_MANY = 'Too many requests. Please wait a few minutes and try again.';
 
 /** "Try the demo": a fresh sample shop; the browser then signs in with the token. */
-export const startDemoAction = definePublicAction(z.object({}), async ({ db, ip }) => {
-  const result = await startDemo(db, ip);
+export const startDemoAction = definePublicAction(startDemoSchema, async ({ db, ip }, input) => {
+  const result = await startDemo(db, ip, { role: input.role });
   if (result === 'rate_limited') return { ok: false, error: 'You have started several demos already. Try again in an hour.' };
   if (result === 'busy') return { ok: false, error: 'The demo is busy right now. Please try again later.' };
   if (result === 'disabled') return { ok: false, error: 'The demo is switched off.' };

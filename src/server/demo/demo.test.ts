@@ -151,6 +151,15 @@ describe('demo sign-in', () => {
     await expect(demoSwitchToken(db, real, 'attendant')).rejects.toThrow(DomainError);
   });
 
+  it('starts a new demo as the role the visitor picked', async () => {
+    for (const role of ['attendant', 'supplier'] as const) {
+      const started = await startDemo(db, `ip-role-${role}`, { role });
+      if (typeof started === 'string') throw new Error(`demo did not start: ${started}`);
+      const login = await verifyDemoSignIn(db, started.token);
+      expect(login).toMatchObject({ role, shopId: started.shopId });
+    }
+  });
+
   it('rate-limits new demos per IP', async () => {
     process.env.RATE_LIMIT_DEMOS_PER_IP = '1';
     try {

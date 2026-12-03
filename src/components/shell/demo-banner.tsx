@@ -1,11 +1,12 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { signIn } from 'next-auth/react';
 import { demoSwitchRoleAction } from '@/app/actions';
 import type { Role } from '@/db/schema';
+import { demoGuideFor } from '@/lib/demo-guide';
 import { ROLE_LABELS, homeFor } from '@/lib/roles';
 import { cn } from '@/lib/utils';
 
@@ -16,8 +17,9 @@ const ROLES: { role: Role; hint: string }[] = [
 ];
 
 /**
- * Shown on every page of a demo shop: what this is, and one tap to see the
- * shop as each role. Switching signs in as that role's demo login.
+ * Shown on every page of a demo shop: what this is, one tap to see the shop
+ * as each role (switching signs in as that role's demo login), and a guide to
+ * what the current role can and can't do.
  */
 export function DemoBanner({ role, hoursLeft }: { role: Role; hoursLeft: number }) {
   const router = useRouter();
@@ -75,9 +77,73 @@ export function DemoBanner({ role, hoursLeft }: { role: Role; hoursLeft: number 
           {error}
         </p>
       )}
+      <RoleGuide key={role} role={role} />
       <Link href="/signup" className="justify-self-start font-medium text-primary underline-offset-2 hover:underline">
         Ready? Create your own shop →
       </Link>
     </aside>
+  );
+}
+
+const seenKey = (role: Role) => `demo-guide-seen:${role}`;
+
+/**
+ * What this role can do, can't do, and what to try. Opens by itself the first
+ * time the visitor is each role in this tab; after that it starts closed.
+ */
+function RoleGuide({ role }: { role: Role }) {
+  const guide = demoGuideFor(role);
+  const ref = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    try {
+      if (!sessionStorage.getItem(seenKey(role)) && ref.current) {
+        ref.current.open = true;
+        sessionStorage.setItem(seenKey(role), '1');
+      }
+    } catch {
+      // Storage blocked: leave it closed.
+    }
+  }, [role]);
+
+  return (
+    <details ref={ref} className="rounded-md border bg-background">
+      <summary className="flex min-h-11 cursor-pointer items-center px-3 font-medium">
+        What can the {ROLE_LABELS[role].toLowerCase()} do?
+      </summary>
+      <div className="grid gap-3 border-t px-3 py-3">
+        <p className="text-muted-foreground">You are {guide.who}.</p>
+        <div className="grid gap-1">
+          <h3 className="font-medium text-farm-strong">Can</h3>
+          <ul className="grid list-disc gap-0.5 pl-5">
+            {guide.can.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </div>
+        {guide.cannot.length > 0 && (
+          <div className="grid gap-1">
+            <h3 className="font-medium text-danger-strong">Can&apos;t</h3>
+            <ul className="grid list-disc gap-0.5 pl-5">
+              {guide.cannot.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div className="grid gap-1">
+          <h3 className="font-medium">Try this</h3>
+          <ul className="grid gap-1">
+            {guide.tryThis.map((t) => (
+              <li key={t.label}>
+                <Link href={t.href} className="inline-flex min-h-11 items-center text-primary underline-offset-2 hover:underline">
+                  {t.label} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </details>
   );
 }

@@ -120,8 +120,15 @@ export async function verifyDemoSignIn(db: DB, token: string): Promise<AuthUser 
 
 export type StartDemoResult = { token: string; shopId: string } | 'rate_limited' | 'busy' | 'disabled';
 
-/** Create a fresh demo shop for this visitor; returns a sign-in token for its owner. */
-export async function startDemo(db: DB, ip: string, now = new Date()): Promise<StartDemoResult> {
+/**
+ * Create a fresh demo shop for this visitor; returns a sign-in token for the
+ * login with `role` (the owner unless the visitor picked the seller or supplier).
+ */
+export async function startDemo(
+  db: DB,
+  ip: string,
+  { role = 'owner', now = new Date() }: { role?: Role; now?: Date } = {},
+): Promise<StartDemoResult> {
   if (!demoConfig.enabled) return 'disabled';
   // Housekeeping first, so expired demos never count against the cap.
   await purgeExpiredDemos(db, 5).catch((error) => console.error('[demo] purge failed', error));
@@ -134,11 +141,12 @@ export async function startDemo(db: DB, ip: string, now = new Date()): Promise<S
     .where(and(isNotNull(shops.demoExpiresAt), gt(shops.demoExpiresAt, sql`now()`)));
   if ((live?.n ?? 0) >= demoConfig.maxLive) return 'busy';
 
-  const { shopId, ownerId } = await createDemoShop(db, {
+  const demo = await createDemoShop(db, {
     expiresAt: new Date(now.getTime() + demoConfig.ttlSeconds * 1000),
     now,
   });
-  return { token: demoSignInToken(ownerId, now.getTime()), shopId };
+  const userId = { owner: demo.ownerId, attendant: demo.sellerId, supplier: demo.supplierUserId }[role];
+  return { token: demoSignInToken(userId, now.getTime()), shopId: demo.shopId };
 }
 
 /** The shop, its three logins and the sample data, in one transaction. */

@@ -511,8 +511,13 @@ export const userRoleSchema = z.object({
 
 export const resendInviteSchema = z.object({ userId: id });
 
+const demoRole = z.enum(['owner', 'attendant', 'supplier']);
+
+/** "Try the demo": which of the new demo shop's logins to start as (owner by default). */
+export const startDemoSchema = z.object({ role: demoRole.optional() });
+
 /** Demo shops only: which of the demo's logins to switch to. */
-export const demoSwitchRoleSchema = z.object({ role: z.enum(['owner', 'attendant', 'supplier']) });
+export const demoSwitchRoleSchema = z.object({ role: demoRole });
 
 /** Give a supplier (milkman) their own login, to record their deliveries. */
 export const inviteSupplierSchema = z.object({

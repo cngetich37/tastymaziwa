@@ -3,33 +3,62 @@ import { codeFrom, mailCount, uniqueEmail, waitForMail } from './helpers';
 
 test('a visitor opens the demo shop and tries it as owner, seller and supplier', async ({ page }) => {
   await page.goto('/login');
-  const start = page.getByRole('button', { name: 'Try the demo shop' });
+  const start = page.getByRole('button', { name: 'Try the demo as Owner' });
   await expect(start).toBeEnabled();
   await start.click();
 
-  // Owner: a shop full of sample trading.
+  // Owner: a shop full of sample trading, and a guide to what the owner can do.
   await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible({ timeout: 30_000 });
   const banner = page.getByRole('complementary', { name: 'Demo shop' });
   await expect(banner).toBeVisible();
   await expect(banner.getByRole('button', { name: /Owner/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(banner.getByText('You are Amina, who owns the shop.')).toBeVisible();
   await page.goto('/customers');
   await expect(page.getByText('Otieno Juma').first()).toBeVisible();
 
   // Seller: the milkman's delivery is waiting to be approved.
   await banner.getByRole('button', { name: /Seller/ }).click();
   await expect(banner.getByRole('button', { name: /Seller/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(banner.getByText('You are Brian, the seller at the counter.')).toBeVisible();
   await expect(page.getByText(/Waiting for approval/).first()).toBeVisible();
 
   // Supplier: the milkman's own page.
   await banner.getByRole('button', { name: /Supplier/ }).click();
   await expect(page).toHaveURL(/\/supply$/);
   await expect(page.getByRole('heading', { name: /Habari/ })).toBeVisible();
+  await expect(banner.getByText(/You are Joseph Kiprono/)).toBeVisible();
+});
+
+test('a visitor can start the demo as the seller, who never sees costs or profit', async ({ page }) => {
+  await page.goto('/login');
+  await expect(page.getByRole('button', { name: 'Try the demo as Seller' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Try the demo as Seller' }).click();
+
+  await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible({ timeout: 30_000 });
+  const banner = page.getByRole('complementary', { name: 'Demo shop' });
+  await expect(banner.getByRole('button', { name: /Seller/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(banner.getByText(/See buying prices, delivery costs or profit/)).toBeVisible();
+
+  // Owner-only pages send the seller back to the counter.
+  await page.goto('/reports');
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test('a visitor can start the demo as the milkman', async ({ page }) => {
+  await page.goto('/signup');
+  await expect(page.getByRole('button', { name: 'Try the demo as Supplier' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Try the demo as Supplier' }).click();
+
+  await expect(page).toHaveURL(/\/supply$/, { timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: /Habari/ })).toBeVisible();
+  const banner = page.getByRole('complementary', { name: 'Demo shop' });
+  await expect(banner.getByRole('button', { name: /Supplier/ })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('signing up from the demo keeps what the visitor added, and nothing else', async ({ page }) => {
   await page.goto('/login');
-  await expect(page.getByRole('button', { name: 'Try the demo shop' })).toBeEnabled();
-  await page.getByRole('button', { name: 'Try the demo shop' }).click();
+  await expect(page.getByRole('button', { name: 'Try the demo as Owner' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Try the demo as Owner' }).click();
   await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible({ timeout: 30_000 });
 
   // The visitor adds their own customer while trying things out.
