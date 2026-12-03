@@ -41,7 +41,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
           {s.name}
           {s.archived && <Badge variant="secondary">Not sold</Badge>}
           {s.low && !s.archived && (
-            <Badge variant="outline" className="border-amber-500/50 text-amber-700 dark:text-amber-400">
+            <Badge variant="outline" className="border-transparent bg-cta-soft text-warning-strong">
               Low
             </Badge>
           )}
@@ -53,7 +53,7 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
       header: 'In stock',
       align: 'right',
       cell: (s) => (
-        <span className={s.onHand < 0 ? 'text-red-600 dark:text-red-400' : undefined}>{formatQuantity(s.onHand, s.unit)}</span>
+        <span className={s.onHand < 0 ? 'text-danger-strong' : undefined}>{formatQuantity(s.onHand, s.unit)}</span>
       ),
     },
     {
@@ -158,10 +158,10 @@ export default async function InventoryPage({ searchParams }: { searchParams: Pr
       </section>
 
       {low.length > 0 && (
-        <Card role="region" aria-label="Low stock" className="border-amber-500/40 bg-amber-500/5">
+        <Card role="region" aria-label="Low stock" className="border-cta bg-cta-soft">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <AlertTriangle className="size-5 text-amber-600 dark:text-amber-400" aria-hidden /> Reorder soon
+              <AlertTriangle className="size-5 text-warning-strong" aria-hidden /> Reorder soon
             </CardTitle>
             <CardDescription>
               {low.map((l) => `${l.name} (${formatQuantity(l.onHand, l.unit)})`).join(' · ')}

@@ -24,9 +24,9 @@ export function StatCard({
           <p
             className={cn(
               'mt-1 truncate text-xl font-bold tabular-nums sm:text-2xl',
-              tone === 'positive' && 'text-green-700 dark:text-green-400',
-              tone === 'negative' && 'text-red-600 dark:text-red-400',
-              tone === 'warning' && 'text-amber-600 dark:text-amber-400',
+              tone === 'positive' && 'text-farm-strong',
+              tone === 'negative' && 'text-danger-strong',
+              tone === 'warning' && 'text-warning-strong',
             )}
           >
             {value}

@@ -11,11 +11,11 @@ function ActionTile({ action, primary, wide, ...props }: { action: EntryAction; 
       type="button"
       {...props}
       className={cn(
-        'flex min-h-24 flex-col items-start justify-between gap-2 rounded-xl border p-4 text-left shadow-xs transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none',
+        'flex min-h-24 flex-col items-start justify-between gap-2 rounded-xl border p-4 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none',
         wide && 'col-span-2 sm:col-span-1',
         primary
-          ? 'min-h-16 flex-row items-center justify-start gap-3 border-primary bg-primary text-primary-foreground hover:bg-primary/90 sm:min-h-24 sm:flex-col sm:items-start sm:justify-between'
-          : 'bg-card hover:border-primary hover:bg-primary/5',
+          ? 'min-h-16 flex-row items-center justify-start gap-3 border-primary bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-hover sm:min-h-24 sm:flex-col sm:items-start sm:justify-between'
+          : 'bg-card hover:border-primary hover:bg-primary-soft active:bg-primary-soft',
       )}
     >
       <Icon className={cn('size-6', !primary && 'text-primary')} aria-hidden />

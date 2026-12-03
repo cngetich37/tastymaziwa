@@ -25,7 +25,7 @@ export function Avatar({ name, className }: { name: string; className?: string }
     <span
       aria-hidden
       className={cn(
-        'flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-primary',
+        'flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary-hover',
         className,
       )}
     >
@@ -39,7 +39,7 @@ const rowClass = (active: boolean, collapsed: boolean, dense = false) =>
   cn(
     dense ? 'h-9' : 'h-11',
     'flex w-full items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
-    active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+    active ? 'bg-primary-soft text-primary-hover' : 'text-muted-foreground hover:bg-primary-soft hover:text-primary-hover',
     collapsed && 'justify-center px-0',
   );
 
@@ -86,7 +86,11 @@ export function SidebarBody({
         <div className={cn('p-3', collapsed && 'px-2')}>
           <RecordDialog
             trigger={
-              <Button className={cn('h-11 w-full gap-2 text-base', collapsed && 'px-0')} title="Record a sale, delivery or payment">
+              <Button
+                className={cn(
+                  'h-11 w-full gap-2 bg-cta text-base font-semibold text-cta-foreground hover:bg-cta-hover active:bg-cta-hover',
+                  collapsed && 'px-0',
+                )} title="Record a sale, delivery or payment">
                 <Plus className="size-5" aria-hidden />
                 {label('Record')}
               </Button>
@@ -100,7 +104,7 @@ export function SidebarBody({
           <div key={group.label} className={dense ? 'mb-2' : 'mb-4'}>
             <p
               className={cn(
-                'px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground/80 uppercase',
+                'px-3 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase',
                 collapsed && 'sr-only',
               )}
             >

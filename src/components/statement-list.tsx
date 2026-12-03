@@ -47,7 +47,7 @@ export function StatementList({ lines, balanceLabel }: { lines: StatementLine[];
               className={cn(
                 'font-mono text-sm tabular-nums',
                 line.effectCents > 0 && 'font-semibold',
-                line.effectCents < 0 && 'text-green-700 dark:text-green-400',
+                line.effectCents < 0 && 'text-farm-strong',
                 line.effectCents === 0 && 'text-muted-foreground',
               )}
             >

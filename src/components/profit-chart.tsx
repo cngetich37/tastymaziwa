@@ -35,7 +35,7 @@ export function ProfitChart({ data }: { data: DailyPoint[] }) {
           />
           <Bar dataKey="profit" radius={[4, 4, 0, 0]}>
             {rows.map((r) => (
-              <Cell key={r.label} fill={r.profit < 0 ? 'var(--color-red-500, #ef4444)' : 'var(--color-primary)'} />
+              <Cell key={r.label} fill={r.profit < 0 ? 'var(--color-danger)' : 'var(--color-primary)'} />
             ))}
           </Bar>
         </BarChart>

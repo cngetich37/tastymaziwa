@@ -14,13 +14,14 @@ import { RecordDialog } from './record-dialog';
 /** Slim top bar on phones: which shop you're in, and your account. */
 export function MobileHeader({ user, shopName }: { user: ShellUser; shopName: string }) {
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur md:hidden print:hidden">
-      <Link href="/" className="flex min-w-0 items-center gap-2">
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-2 bg-header px-4 text-header-foreground md:hidden print:hidden">
+      <Link href="/" className="flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-header-foreground">
         <Logo />
         <span className="truncate text-lg font-bold tracking-tight">{shopName}</span>
       </Link>
-      <Link href="/account" aria-label="Your account" className="ml-auto flex size-11 items-center justify-center">
-        <Avatar name={user.name} className="size-8 text-xs" />
+      <Link href="/account" aria-label="Your account" className="ml-auto flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-header-foreground"
+      >
+        <Avatar name={user.name} className="size-8 bg-primary-soft text-xs text-primary-hover" />
       </Link>
     </header>
   );
@@ -28,8 +29,8 @@ export function MobileHeader({ user, shopName }: { user: ShellUser; shopName: st
 
 const tabClass = (active: boolean) =>
   cn(
-    'flex h-16 w-full flex-col items-center justify-center gap-1 text-[11px] font-medium',
-    active ? 'text-primary' : 'text-muted-foreground',
+    'flex h-16 w-full flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+    active ? 'text-primary' : 'text-muted-foreground hover:text-primary-hover',
   );
 
 function Tab({ item, pathname }: { item: NavItem; pathname: string }) {
@@ -37,7 +38,7 @@ function Tab({ item, pathname }: { item: NavItem; pathname: string }) {
   return (
     <li>
       <Link href={item.href} aria-current={active ? 'page' : undefined} className={tabClass(active)}>
-        <span className={cn('rounded-full px-4 py-1 transition-colors', active && 'bg-primary/15')}>
+        <span className={cn('rounded-full px-4 py-1 transition-colors', active && 'bg-primary-soft')}>
           <item.icon className="size-5" aria-hidden />
         </span>
         {item.label}
@@ -57,7 +58,7 @@ export function MobileTabBar({ user, shopName }: { user: ShellUser; shopName: st
   return (
     <nav
       aria-label="Quick"
-      className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden print:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden print:hidden"
     >
       <ul className="grid grid-cols-5 items-end">
         <Tab item={TODAY} pathname={pathname} />
@@ -65,8 +66,11 @@ export function MobileTabBar({ user, shopName }: { user: ShellUser; shopName: st
         <li className="flex justify-center">
           <RecordDialog
             trigger={
-              <button type="button" className="flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium text-primary">
-                <span className="-mt-6 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-background">
+              <button
+                type="button"
+                className="group flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-foreground focus-visible:outline-none"
+              >
+                <span className="-mt-6 flex size-12 items-center justify-center rounded-full bg-cta text-cta-foreground shadow-sm ring-4 ring-background transition-colors group-hover:bg-cta-hover group-active:bg-cta-hover group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-ring">
                   <Plus className="size-6" aria-hidden />
                 </span>
                 Record

@@ -21,9 +21,9 @@ export function Variance({ value, kind }: { value: number; kind: 'cash' | 'mpesa
     <span
       className={cn(
         'font-semibold tabular-nums',
-        value === 0 && 'text-green-700 dark:text-green-400',
-        value !== 0 && Math.abs(value) <= tolerance && 'text-amber-600 dark:text-amber-400',
-        Math.abs(value) > tolerance && 'text-red-600 dark:text-red-400',
+        value === 0 && 'text-farm-strong',
+        value !== 0 && Math.abs(value) <= tolerance && 'text-warning-strong',
+        Math.abs(value) > tolerance && 'text-danger-strong',
       )}
     >
       {text}
@@ -43,9 +43,9 @@ export function CloseShiftPanel() {
     <div className="grid gap-4" role="status">
       <p className="flex items-center gap-2 text-lg font-semibold">
         {balanced ? (
-          <CheckCircle2 className="size-6 text-green-700 dark:text-green-400" aria-hidden />
+          <CheckCircle2 className="size-6 text-farm" aria-hidden />
         ) : (
-          <TriangleAlert className="size-6 text-amber-600 dark:text-amber-400" aria-hidden />
+          <TriangleAlert className="size-6 text-warning-strong" aria-hidden />
         )}
         {balanced ? 'Shift balanced' : 'Shift closed with a difference'}
       </p>

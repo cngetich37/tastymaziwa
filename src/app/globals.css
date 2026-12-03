@@ -20,42 +20,50 @@
   --font-headline: var(--font-inter), system-ui, sans-serif;
   --font-code: monospace;
 
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
+  /* The palette's tokens, by name (bg-cta, text-farm-strong, border-danger…). */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-farm: var(--farm);
+  --color-farm-soft: var(--farm-soft);
+  --color-farm-strong: var(--farm-strong);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-soft: var(--cta-soft);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-warning-strong: var(--warning-strong);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-foreground: var(--danger-foreground);
 
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
+  /* shadcn/ui names, pointed at the same tokens. */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-secondary: var(--primary-soft);
+  --color-secondary-foreground: var(--primary-hover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent: var(--primary-soft);
+  --color-accent-foreground: var(--primary-hover);
+  /* Filled destructive buttons use danger-strong: white on danger is only 3.96:1. */
+  --color-destructive: var(--danger-strong);
+  --color-destructive-foreground: var(--danger-foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
 
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
-
-  --color-brand: hsl(var(--brand));
-  --color-brand-milk: hsl(var(--brand-milk));
-  --color-butter: hsl(var(--butter));
+  /* The logo's fixed colours: the same in both themes (src/lib/brand.ts). */
+  --color-brand: #1e6fb8;
+  --color-brand-milk: #ffffff;
+  --color-butter: #f5c451;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -100,98 +108,74 @@
   }
 }
 
-@utility glass {
-  @apply bg-white/60 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-xs;
-}
-
-@utility glass-card {
-  @apply bg-card/80 backdrop-blur-lg border border-border shadow-xs transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-primary/30;
-}
-
-@utility gradient-text {
-  @apply bg-clip-text text-transparent bg-linear-to-r from-primary to-butter;
-}
-
 @layer base {
   /*
-    "Fresh milk": a warm cream canvas, milk-white cards, dairy-blue brand and
-    a butter-yellow highlight. Blue (not green) for the brand keeps green free
-    to mean money in / paid. Text on primary meets WCAG AA in both themes
-    (7.0:1 light, 8.2:1 dark). Hex copies live in src/lib/brand.ts.
+    The TastyMaziwa palette. Hex values here are the single source of truth;
+    copies for places that can't read CSS (manifest, icons, emails) live in
+    src/lib/brand.ts. Every text/background pair meets WCAG AA.
+
+    - primary: header, links, icons, active tab. primary-soft: light highlights.
+    - cta: the ONE main action per screen (navy text, never white on yellow).
+    - farm: success / paid / approved. Text uses farm-strong (farm itself is
+      3.99:1 on white, too light for small text); tags are farm-strong on farm-soft.
+    - danger: errors and money out. Text uses danger-strong for the same reason.
+    - warning-strong / cta-soft: "needs attention" (the palette has no amber).
   */
   :root {
-    --background: 42 40% 97%;
-    --foreground: 218 48% 14%;
-    --card: 45 60% 99.6%;
-    --card-foreground: 218 48% 14%;
-    --popover: 45 60% 99.6%;
-    --popover-foreground: 218 48% 14%;
+    --primary: #1e6fb8;
+    --primary-hover: #185c99;
+    --primary-soft: #e6f0fa;
+    --primary-foreground: #ffffff;
+    --header: #1e6fb8;
+    --header-foreground: #ffffff;
+    --bg: #f7fafd;
+    --surface: #ffffff;
+    --muted: #eef3f8;
+    --farm: #3f8f4e;
+    --farm-soft: #e4f2e7;
+    --farm-strong: #24572e;
+    --cta: #f5c451;
+    --cta-hover: #e9b43a;
+    --cta-soft: #fdf3dc;
+    --cta-foreground: #1b2b3a;
+    --warning-strong: #8a6100;
+    --text: #1b2b3a;
+    --text-muted: #5b6b7a;
+    --border: #e3eaf2;
+    --danger: #d9534f;
+    --danger-soft: #fbeaea;
+    --danger-strong: #b23a36;
+    --danger-foreground: #ffffff;
 
-    --primary: 213 82% 37%;
-    --primary-foreground: 45 60% 99.6%;
-
-    --secondary: 40 30% 93%;
-    --secondary-foreground: 218 48% 14%;
-
-    --muted: 40 28% 94%;
-    --muted-foreground: 30 8% 38%;
-
-    --accent: 210 80% 95%;
-    --accent-foreground: 213 82% 30%;
-
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 38 22% 87%;
-    --input: 38 18% 81%;
-    --ring: 213 82% 45%;
-
-    --radius: 0.625rem;
-
-    --chart-1: 213 82% 42%;
-    --chart-2: 41 92% 50%;
-    --chart-3: 158 55% 36%;
-    --chart-4: 14 72% 54%;
-    --chart-5: 265 45% 58%;
-
-    /* The logo's fixed colours: the same in both themes. */
-    --brand: 213 82% 37%;
-    --brand-milk: 45 60% 99.6%;
-    --butter: 41 92% 54%;
+    --radius: 0.75rem;
   }
 
+  /* Dark mode: the same roles, re-tuned for a dark canvas. */
   .dark {
-    --background: 220 40% 7%;
-    --foreground: 42 40% 94%;
-    --card: 220 36% 10%;
-    --card-foreground: 42 40% 94%;
-    --popover: 220 36% 11%;
-    --popover-foreground: 42 40% 94%;
-
-    --primary: 210 95% 70%;
-    --primary-foreground: 218 70% 10%;
-
-    --secondary: 220 26% 16%;
-    --secondary-foreground: 42 40% 94%;
-
-    --muted: 220 26% 15%;
-    --muted-foreground: 40 12% 68%;
-
-    --accent: 214 50% 16%;
-    --accent-foreground: 210 95% 78%;
-
-    --destructive: 0 62% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 220 24% 18%;
-    --input: 220 22% 24%;
-    --ring: 210 95% 70%;
-
-    --chart-1: 210 95% 68%;
-    --chart-2: 41 92% 60%;
-    --chart-3: 158 55% 52%;
-    --chart-4: 14 80% 64%;
-    --chart-5: 265 60% 72%;
+    --primary: #6aacea;
+    --primary-hover: #8cc0f0;
+    --primary-soft: #16304a;
+    --primary-foreground: #0b1825;
+    --header: #163b60;
+    --header-foreground: #ffffff;
+    --bg: #0e1621;
+    --surface: #15202c;
+    --muted: #1c2a38;
+    --farm: #5dbb6e;
+    --farm-soft: #173322;
+    --farm-strong: #8fd39b;
+    --cta: #f5c451;
+    --cta-hover: #e9b43a;
+    --cta-soft: #3a2f12;
+    --cta-foreground: #1b2b3a;
+    --warning-strong: #f5c451;
+    --text: #e6edf4;
+    --text-muted: #9aabbc;
+    --border: #253445;
+    --danger: #e5605c;
+    --danger-soft: #3a1a1a;
+    --danger-strong: #f59490;
+    --danger-foreground: #2a0d0c;
   }
 }
 

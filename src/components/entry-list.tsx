@@ -110,8 +110,8 @@ export function EntryList({
                 <span
                   className={cn(
                     'font-mono text-sm font-medium tabular-nums',
-                    cash != null && cash > 0 && 'text-green-700 dark:text-green-400',
-                    cash != null && cash < 0 && 'text-red-600 dark:text-red-400',
+                    cash != null && cash > 0 && 'text-farm-strong',
+                    cash != null && cash < 0 && 'text-danger-strong',
                   )}
                 >
                   {hideCosts && isCost(e)

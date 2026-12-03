@@ -36,7 +36,7 @@ export function MpesaPhoneField({
         aria-describedby="mpesa-phone-help"
         className="h-11 bg-background text-base"
       />
-      <p id="mpesa-phone-help" className={error ? 'text-sm text-red-600 dark:text-red-400' : 'text-xs text-muted-foreground'}>
+      <p id="mpesa-phone-help" className={error ? 'text-sm text-danger-strong' : 'text-xs text-muted-foreground'}>
         {error ?? 'They enter their PIN; the sale is recorded once M-Pesa confirms. Leave blank if they paid already.'}
       </p>
     </div>
@@ -108,9 +108,9 @@ export function MpesaPromptStatus({
     <div role="status" aria-live="polite" className="grid gap-4 py-2 text-center">
       <div className="mx-auto">
         {state.status === 'pending' && <Loader2 className="size-12 animate-spin text-primary" aria-hidden />}
-        {state.status === 'succeeded' && <CheckCircle2 className="size-12 text-green-700 dark:text-green-400" aria-hidden />}
+        {state.status === 'succeeded' && <CheckCircle2 className="size-12 text-farm" aria-hidden />}
         {(state.status === 'failed' || state.status === 'unknown') && (
-          <XCircle className="size-12 text-red-600 dark:text-red-400" aria-hidden />
+          <XCircle className="size-12 text-danger-strong" aria-hidden />
         )}
       </div>
       <div>

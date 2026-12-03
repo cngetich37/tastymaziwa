@@ -233,11 +233,23 @@ export function ChoiceField({
  * Disabled until hydrated: on a slow phone the server-rendered form is visible
  * before React attaches, and submitting then would send empty values (React
  * resets the controlled inputs when it hydrates).
+ *
+ * `cta`: the screen's single main action, in butter yellow with navy text.
+ * Use it on at most one button per screen; everything else stays blue.
  */
-export function SubmitButton({ pending, children }: { pending: boolean; children: ReactNode }) {
+export function SubmitButton({ pending, cta = false, children }: { pending: boolean; cta?: boolean; children: ReactNode }) {
   const hydrated = useHydrated();
   return (
-    <Button type="submit" disabled={pending || !hydrated} className="h-11 w-full text-base">
+    <Button
+      type="submit"
+      disabled={pending || !hydrated}
+      className={cn(
+        'h-11 w-full text-base',
+        cta
+          ? 'bg-cta font-semibold text-cta-foreground hover:bg-cta-hover active:bg-cta-hover'
+          : 'hover:bg-primary-hover active:bg-primary-hover',
+      )}
+    >
       {pending ? (
         <>
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Saving…
@@ -267,7 +279,7 @@ export function CheckboxField({ name, label, description }: BaseProps) {
                 onBlur={field.onBlur}
                 name={field.name}
                 ref={field.ref}
-                className="mt-0.5 size-5 shrink-0 accent-[hsl(var(--primary))]"
+                className="mt-0.5 size-5 shrink-0 accent-primary"
               />
             </FormControl>
             <span className="grid gap-0.5">

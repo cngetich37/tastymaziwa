@@ -5,21 +5,26 @@
  * and the home-screen icon never drift apart.
  *
  * Hex values for places that can't read CSS variables (manifest, icons,
- * emails, browser theme colour). Keep them in step with globals.css.
+ * emails, browser theme colour). Copies of the tokens in globals.css: keep
+ * them in step.
  */
 export const BRAND = {
-  /** Dairy blue, --brand / light --primary: hsl(213 82% 37%). */
-  blue: '#1157ac',
-  /** Fresh-milk white, --brand-milk. */
-  milk: '#fffefd',
-  /** Butter, --butter: hsl(41 92% 54%). */
-  butter: '#f6b11e',
-  /** Cream canvas, light --background: hsl(42 40% 97%). */
-  cream: '#faf9f4',
-  /** Midnight, dark --background: hsl(220 40% 7%). */
-  midnight: '#0b0f19',
-  /** Body text, light --foreground. */
-  ink: '#131f35',
+  /** --primary (light): header, links, the logo tile. */
+  blue: '#1E6FB8',
+  /** --surface: the churn's milk white. */
+  milk: '#FFFFFF',
+  /** --cta: the lid knob, and the main action button. */
+  butter: '#F5C451',
+  /** --bg (light): page background. */
+  canvas: '#F7FAFD',
+  /** --bg (dark). */
+  night: '#0E1621',
+  /** --text (light): headings and body. */
+  ink: '#1B2B3A',
+  /** --text-muted (light): captions. */
+  muted: '#5B6B7A',
+  /** --border (light): card borders and dividers. */
+  border: '#E3EAF2',
 } as const;
 
 export type LogoFill = 'milk' | 'blue' | 'butter';

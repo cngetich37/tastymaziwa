@@ -41,9 +41,9 @@ const receivedColumns: Column<Rec['received'][number]>[] = [
           variant="outline"
           className={
             s.tone === 'ok'
-              ? 'border-green-600/40 text-green-700 dark:text-green-400'
+              ? 'border-transparent bg-farm-soft text-farm-strong'
               : s.tone === 'wait'
-                ? 'border-amber-500/50 text-amber-700 dark:text-amber-400'
+                ? 'border-transparent bg-cta-soft text-warning-strong'
                 : undefined
           }
         >
@@ -69,11 +69,11 @@ const recordedColumns: Column<Rec['recorded'][number]>[] = [
     header: 'Money seen',
     cell: (r) =>
       r.confirmedBy ? (
-        <span className="text-green-700 dark:text-green-400">Yes · {r.confirmedBy}</span>
+        <span className="text-farm-strong">Yes · {r.confirmedBy}</span>
       ) : r.viaPrompt ? (
-        <span className="text-green-700 dark:text-green-400">Yes · STK prompt</span>
+        <span className="text-farm-strong">Yes · STK prompt</span>
       ) : (
-        <span className="text-amber-700 dark:text-amber-400">Not yet</span>
+        <span className="text-warning-strong">Not yet</span>
       ),
   },
 ];
@@ -125,7 +125,7 @@ export default async function ReconcilePage({ searchParams }: { searchParams: Pr
         </Card>
       ) : (
         <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <CheckCircle2 className="size-4 text-green-700 dark:text-green-400" aria-hidden />
+          <CheckCircle2 className="size-4 text-farm" aria-hidden />
           Connected {formatLongDate(toBusinessDate(rec.connected))}
           {rec.environment === 'sandbox' ? ' (sandbox)' : ''}
         </p>

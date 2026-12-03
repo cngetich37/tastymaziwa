@@ -207,7 +207,7 @@ The database enforces these rules. Don't work around them:
 - TypeScript strict and no `any`, except at driver boundaries with a comment.
 - Use the `@/` import alias. Server-only modules start with `import 'server-only'`, except `db/client.ts` and the `server/` services, which scripts and tests also import.
 - Components default to Server Components. Add `'use client'` only on interactive leaves.
-- Use theme colours via tokens (`bg-primary`, `text-muted-foreground`). For money-out and negative figures use `text-red-600 dark:text-red-400`, because the theme's `destructive` is too dark in dark mode.
+- Use theme colours via tokens (defined once in `globals.css`; hex copies in `lib/brand.ts`), never Tailwind's palette (`red-600`, `amber-500`…) or hex. Text: `text-foreground` / `text-muted-foreground`, never lightened with opacity. Money out, negatives and errors: `text-danger-strong` (banners: `bg-danger-soft`). Money in, paid, approved: `text-farm-strong` (icons `text-farm`; pills `bg-farm-soft text-farm-strong`). Needs attention: `text-warning-strong` on `bg-cta-soft border-cta`. `bg-cta text-cta-foreground hover:bg-cta-hover` is for the **one** main action per screen (the Record button; `SubmitButton cta` on sign-in pages); other buttons stay blue, outline or ghost. Hover/pressed states use `primary-hover` / `cta-hover`.
 - Keep secrets out of git: use `.env.local` locally and Vercel environment variables in production. Document every new variable in `.env.example`.
 - Redirect targets taken from user input must be relative paths (see `useCallbackUrl` in `app/(auth)/auth-forms.tsx`).
 

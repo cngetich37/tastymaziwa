@@ -110,7 +110,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                         {(overdue > 0 || c.subscription) && (
                           <div className="mt-1.5 flex flex-wrap gap-1">
                             {overdue > 0 && (
-                              <Badge variant="outline" className="border-red-500/40 text-red-600 dark:text-red-400">
+                              <Badge variant="outline" className="border-transparent bg-danger-soft text-danger-strong">
                                 {overdue} day{overdue === 1 ? '' : 's'} overdue
                               </Badge>
                             )}

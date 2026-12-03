@@ -36,14 +36,14 @@ export function NeedsAttention({ items }: { items: AttentionItem[] }) {
               className={cn(
                 'flex min-h-14 items-center gap-3 rounded-lg border px-4 py-2 text-sm transition-colors',
                 item.tone === 'danger'
-                  ? 'border-red-500/40 bg-red-500/5 hover:bg-red-500/10'
-                  : 'border-amber-500/40 bg-amber-500/5 hover:bg-amber-500/10',
+                  ? 'border-danger/40 bg-danger-soft hover:border-danger'
+                  : 'border-cta bg-cta-soft hover:border-cta-hover',
               )}
             >
               <item.icon
                 className={cn(
                   'size-5 shrink-0',
-                  item.tone === 'danger' ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400',
+                  item.tone === 'danger' ? 'text-danger-strong' : 'text-warning-strong',
                 )}
                 aria-hidden
               />

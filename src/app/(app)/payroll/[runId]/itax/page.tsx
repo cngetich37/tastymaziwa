@@ -77,8 +77,8 @@ export default async function ItaxReturnPage({ params }: { params: Promise<{ run
       />
 
       {noPin.length > 0 && (
-        <p role="alert" className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm">
-          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
+        <p role="alert" className="flex items-start gap-2 rounded-lg border border-cta bg-cta-soft px-4 py-3 text-sm">
+          <AlertTriangle className="mt-0.5 size-5 shrink-0 text-warning-strong" aria-hidden />
           <span>
             No KRA PIN for {noPin.map((l) => l.name).join(', ')}, so they are left out of Sheet B. Declare their PAYE on
             Sheet E row 5, then add the PIN under Staff and amend the return.

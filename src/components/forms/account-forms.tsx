@@ -217,7 +217,7 @@ export function TeamMemberMenu({ member }: { member: TeamMember }) {
           </DropdownMenuItem>
         )}
         <DropdownMenuItem
-          className={member.active ? 'text-red-600 focus:text-red-600 dark:text-red-400' : undefined}
+          className={member.active ? 'text-danger-strong focus:text-danger-strong' : undefined}
           onSelect={() => {
             if (member.active && !confirm(`Deactivate ${member.name}? They'll be signed out and can't sign in again.`)) return;
             run(

@@ -9,10 +9,10 @@ export function PendingDeliveriesCard({ deliveries, today }: { deliveries: Pendi
   if (deliveries.length === 0) return null;
   const litres = deliveries.reduce((n, d) => n + d.volumeMl, 0);
   return (
-    <Card role="region" className="border-amber-500/40 bg-amber-500/5" aria-label="Deliveries waiting for approval">
+    <Card role="region" className="border-cta bg-cta-soft" aria-label="Deliveries waiting for approval">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Hourglass className="size-5 text-amber-600 dark:text-amber-400" aria-hidden />
+          <Hourglass className="size-5 text-warning-strong" aria-hidden />
           Waiting for approval · {formatLitres(litres)}
         </CardTitle>
         <CardDescription>

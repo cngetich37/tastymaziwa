@@ -35,10 +35,10 @@ function Stat({ stat }: { stat: ReportStat }) {
       <p
         className={cn(
           'mt-1 truncate text-xl font-bold tabular-nums',
-          stat.tone === 'positive' && 'text-green-700 dark:text-green-400',
-          stat.tone === 'negative' && 'text-red-600 dark:text-red-400',
-          stat.tone === 'warning' && 'text-amber-600 dark:text-amber-400',
-          stat.type === 'kes' && (stat.value ?? 0) < 0 && 'text-red-600 dark:text-red-400',
+          stat.tone === 'positive' && 'text-farm-strong',
+          stat.tone === 'negative' && 'text-danger-strong',
+          stat.tone === 'warning' && 'text-warning-strong',
+          stat.type === 'kes' && (stat.value ?? 0) < 0 && 'text-danger-strong',
         )}
       >
         {format(stat.value, stat.type)}
@@ -87,9 +87,9 @@ function TableCard({ table, filename }: { table: ReportTable; filename: string }
                             className={cn(
                               'px-2 py-2 first:pl-0',
                               isNumeric(c.type) && 'text-right tabular-nums',
-                              c.type === 'kes' && typeof v === 'number' && v < 0 && 'text-red-600 dark:text-red-400',
-                              c.key === 'status' && v === 'rejected' && 'text-red-600 dark:text-red-400',
-                              c.key === 'status' && v === 'pending' && 'text-amber-600 dark:text-amber-400',
+                              c.type === 'kes' && typeof v === 'number' && v < 0 && 'text-danger-strong',
+                              c.key === 'status' && v === 'rejected' && 'text-danger-strong',
+                              c.key === 'status' && v === 'pending' && 'text-warning-strong',
                             )}
                           >
                             {format(v, c.type)}

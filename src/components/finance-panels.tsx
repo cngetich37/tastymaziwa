@@ -20,8 +20,8 @@ export function PayRun({ suppliers }: { suppliers: PayableSupplier[] }) {
   return (
     <div className="grid gap-4">
       {last && last.paid > 0 && (
-        <p role="status" className="flex items-center gap-2 rounded-lg border border-green-600/30 bg-green-600/5 px-4 py-3 text-sm">
-          <CheckCircle2 className="size-5 text-green-700 dark:text-green-400" aria-hidden />
+        <p role="status" className="flex items-center gap-2 rounded-lg border border-farm/30 bg-farm-soft px-4 py-3 text-sm">
+          <CheckCircle2 className="size-5 text-farm" aria-hidden />
           Paid {last.paid} supplier{last.paid === 1 ? '' : 's'} {formatKES(last.totalCents)}.
         </p>
       )}

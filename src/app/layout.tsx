@@ -28,8 +28,8 @@ export const viewport: Viewport = {
   // Android: the keyboard shrinks the layout, so bottom sheets and the Save button stay above it.
   interactiveWidget: 'resizes-content',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: BRAND.cream },
-    { media: '(prefers-color-scheme: dark)', color: BRAND.midnight },
+    { media: '(prefers-color-scheme: light)', color: BRAND.canvas },
+    { media: '(prefers-color-scheme: dark)', color: BRAND.night },
   ],
 };
 

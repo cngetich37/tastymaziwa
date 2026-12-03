@@ -72,7 +72,7 @@ export default async function ClosePage() {
         c.status === 'approved' ? (
           <Badge variant="secondary">Signed off{c.reviewedByName ? ` · ${c.reviewedByName}` : ''}</Badge>
         ) : (
-          <Badge variant="outline" className="border-amber-500/50 text-amber-700 dark:text-amber-400">
+          <Badge variant="outline" className="border-transparent bg-cta-soft text-warning-strong">
             To check
           </Badge>
         ),

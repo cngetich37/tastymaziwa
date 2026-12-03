@@ -40,7 +40,7 @@ export function TryDemo() {
         the seller or the milkman. It&apos;s yours alone and is deleted after a day.
       </p>
       {error && (
-        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+        <p role="alert" className="text-sm text-danger-strong">
           {error}
         </p>
       )}

@@ -50,7 +50,7 @@ const salesDetail = (t: { salesMl: number; cashSalesCents: number; mpesaSalesCen
 function SetupChecklist({ steps }: { steps: { done: boolean; label: string; href: string }[] }) {
   if (steps.every((s) => s.done)) return null;
   return (
-    <Card className="border-amber-500/40 bg-amber-500/5">
+    <Card className="border-cta bg-cta-soft">
       <CardHeader>
         <CardTitle>Get your shop ready</CardTitle>
         <CardDescription>Sellers and suppliers record litres only, at the prices you set here.</CardDescription>
@@ -67,9 +67,9 @@ function SetupChecklist({ steps }: { steps: { done: boolean; label: string; href
                 )}
               >
                 {s.done ? (
-                  <CheckCircle2 className="size-5 shrink-0 text-green-600 dark:text-green-400" aria-hidden />
+                  <CheckCircle2 className="size-5 shrink-0 text-farm" aria-hidden />
                 ) : (
-                  <Circle className="size-5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
+                  <Circle className="size-5 shrink-0 text-warning-strong" aria-hidden />
                 )}
                 <span className="sr-only">{s.done ? 'Done: ' : 'To do: '}</span>
                 {s.label}

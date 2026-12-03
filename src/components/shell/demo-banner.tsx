@@ -71,7 +71,7 @@ export function DemoBanner({ role, hoursLeft }: { role: Role; hoursLeft: number 
         ))}
       </div>
       {error && (
-        <p role="alert" className="text-red-600 dark:text-red-400">
+        <p role="alert" className="text-danger-strong">
           {error}
         </p>
       )}

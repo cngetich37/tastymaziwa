@@ -48,7 +48,7 @@ export default async function SuppliersPage() {
                         {s.defaultPricePerLitreCents != null ? (
                           <span>{formatKES(s.defaultPricePerLitreCents)}/L</span>
                         ) : (
-                          <Badge variant="outline" className="border-amber-500/50 text-amber-700 dark:text-amber-400">
+                          <Badge variant="outline" className="border-transparent bg-cta-soft text-warning-strong">
                             No price set
                           </Badge>
                         )}

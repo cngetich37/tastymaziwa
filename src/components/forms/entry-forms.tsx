@@ -215,8 +215,8 @@ function Notice({ children }: { children: ReactNode }) {
 function PastDayNotice({ date }: { date?: BusinessDate }) {
   if (!date || date === todayBusinessDate()) return null;
   return (
-    <p className="flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm">
-      <CalendarClock className="size-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
+    <p className="flex items-center gap-2 rounded-lg border border-cta bg-cta-soft px-3 py-2 text-sm">
+      <CalendarClock className="size-4 shrink-0 text-warning-strong" aria-hidden />
       Recording for {formatLongDate(date)}
     </p>
   );
@@ -366,7 +366,7 @@ export function SaleForm({
         ) : fixedCents != null ? (
           <FixedPrice cents={fixedCents} />
         ) : (
-          <p className="text-sm text-red-600 dark:text-red-400">
+          <p className="text-sm text-danger-strong">
             The owner hasn&apos;t set a price for {product?.name ?? 'milk'} yet, so it can&apos;t be sold.
           </p>
         )}
@@ -472,7 +472,7 @@ export function DeliveryForm({
           autoFocus
         />
         {canEditPrice && !product && supplier?.selfRecords && (
-          <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm">
+          <p className="rounded-lg border border-cta bg-cta-soft px-3 py-2 text-sm">
             {supplier.name} records their own deliveries for approval. Only record one here if they can&apos;t.
           </p>
         )}
@@ -495,7 +495,7 @@ export function DeliveryForm({
         ) : (
           supplier &&
           !supplier.priceSet && (
-            <p className="text-sm text-red-600 dark:text-red-400">
+            <p className="text-sm text-danger-strong">
               The owner hasn&apos;t set {supplier.name}&apos;s price yet, so this delivery can&apos;t be recorded.
             </p>
           )
@@ -559,7 +559,7 @@ export function PaySuppliersForm({
             </li>
           ))}
         </ul>
-        {linesError && <p className="text-sm text-red-600 dark:text-red-400">{linesError}</p>}
+        {linesError && <p className="text-sm text-danger-strong">{linesError}</p>}
         <ChoiceField name="paymentMethod" label="Paid by" options={IMMEDIATE_METHODS} />
         <TotalLine cents={total} detail="Clear an amount to skip that supplier." />
         <SubmitButton pending={pending}>Pay {formatKES(total)}</SubmitButton>

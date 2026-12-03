@@ -64,7 +64,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
               <span
                 className={cn(
                   'block h-full rounded-full',
-                  s.state === 'over' ? 'bg-red-600 dark:bg-red-400' : s.state === 'near' ? 'bg-amber-500' : 'bg-primary',
+                  s.state === 'over' ? 'bg-danger' : s.state === 'near' ? 'bg-cta' : 'bg-primary',
                 )}
                 style={{ width: `${Math.min(100, s.percent ?? 0)}%` }}
               />
@@ -72,7 +72,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
             <span
               className={cn(
                 'w-12 text-right text-xs tabular-nums',
-                s.state === 'over' && 'font-semibold text-red-600 dark:text-red-400',
+                s.state === 'over' && 'font-semibold text-danger-strong',
               )}
             >
               {s.percent}%

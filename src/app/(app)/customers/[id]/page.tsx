@@ -87,7 +87,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
               <CardTitle
                 className={cn(
                   'text-3xl tabular-nums',
-                  unpaid.some((s) => s.daysOverdue > 0) && 'text-red-600 dark:text-red-400',
+                  unpaid.some((s) => s.daysOverdue > 0) && 'text-danger-strong',
                 )}
               >
                 {formatKES(Math.abs(customer.balanceCents))}
@@ -96,7 +96,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
                 <CardDescription>
                   Credit limit {formatKES(customer.creditLimitCents)}
                   {customer.balanceCents > customer.creditLimitCents && (
-                    <span className="text-red-600 dark:text-red-400"> · over the limit</span>
+                    <span className="text-danger-strong"> · over the limit</span>
                   )}
                 </CardDescription>
               )}
@@ -112,7 +112,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
                         <span
                           className={cn(
                             'block text-xs',
-                            s.daysOverdue > 0 ? 'text-red-600 dark:text-red-400' : 'text-muted-foreground',
+                            s.daysOverdue > 0 ? 'text-danger-strong' : 'text-muted-foreground',
                           )}
                         >
                           {s.daysOverdue > 0

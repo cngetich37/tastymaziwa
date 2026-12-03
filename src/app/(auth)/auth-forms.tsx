@@ -44,8 +44,8 @@ const SIGN_IN_ERRORS: Record<string, string> = {
 function Notice({ tone = 'info', children }: { tone?: 'info' | 'error' | 'success'; children: ReactNode }) {
   const styles = {
     info: 'border-border bg-muted text-foreground',
-    error: 'border-red-600/30 bg-red-600/10 text-red-700 dark:text-red-300',
-    success: 'border-green-600/30 bg-green-600/10 text-green-800 dark:text-green-300',
+    error: 'border-danger/30 bg-danger-soft text-danger-strong',
+    success: 'border-farm/30 bg-farm-soft text-farm-strong',
   }[tone];
   return (
     <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-md border p-3 text-sm ${styles}`}>
@@ -96,7 +96,7 @@ function CodeStep({
         </Notice>
         {error && <Notice tone="error">{error}</Notice>}
         <TextField name="code" label="Code" kind="code" placeholder="123456" autoFocus />
-        <SubmitButton pending={pending}>{submitLabel}</SubmitButton>
+        <SubmitButton pending={pending} cta>{submitLabel}</SubmitButton>
         <button type="button" onClick={onResend} disabled={pending} className="text-sm text-primary underline-offset-2 hover:underline">
           Didn&apos;t get it? Send a new code
         </button>
@@ -166,7 +166,7 @@ function PasswordLogin() {
             Forgot password?
           </Link>
         </div>
-        <SubmitButton pending={pending}>Sign in</SubmitButton>
+        <SubmitButton pending={pending} cta>Sign in</SubmitButton>
       </form>
     </Form>
   );
@@ -218,7 +218,7 @@ function CodeLogin() {
       <form onSubmit={form.handleSubmit((v) => sendCode(v.email))} className="grid gap-4" noValidate>
         {error && <Notice tone="error">{error}</Notice>}
         <TextField name="email" label="Email" kind="email" description="No password needed — we'll email you a 6-digit code." />
-        <SubmitButton pending={pending}>Send code</SubmitButton>
+        <SubmitButton pending={pending} cta>Send code</SubmitButton>
       </form>
     </Form>
   );
@@ -296,7 +296,7 @@ export function SignupForm({ fromDemo = null }: { fromDemo?: { keep: string | nu
             description={`${fromDemo.keep}. The sample customers, suppliers and all trading stay behind.`}
           />
         )}
-        <SubmitButton pending={pending}>Continue</SubmitButton>
+        <SubmitButton pending={pending} cta>Continue</SubmitButton>
         {fromDemo ? (
           <p className="text-center text-sm text-muted-foreground">
             Not ready yet?{' '}
@@ -357,7 +357,7 @@ export function ForgotPasswordForm() {
       >
         {error && <Notice tone="error">{error}</Notice>}
         <TextField name="email" label="Email" kind="email" autoFocus />
-        <SubmitButton pending={pending}>Email me a reset link</SubmitButton>
+        <SubmitButton pending={pending} cta>Email me a reset link</SubmitButton>
         <Link href="/login" className="text-center text-sm text-muted-foreground underline-offset-2 hover:underline">
           Back to sign in
         </Link>
@@ -390,7 +390,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
         {error && <Notice tone="error">{error}</Notice>}
         <TextField name="password" label="New password" kind="password" description="At least 10 characters." autoFocus />
         <TextField name="confirmPassword" label="Confirm new password" kind="password" />
-        <SubmitButton pending={pending}>Save password</SubmitButton>
+        <SubmitButton pending={pending} cta>Save password</SubmitButton>
       </form>
     </Form>
   );

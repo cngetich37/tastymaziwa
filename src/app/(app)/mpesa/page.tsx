@@ -35,12 +35,12 @@ const columns: Column<MpesaRequestItem>[] = [
     cell: (r) =>
       r.status === 'succeeded' ? (
         <Badge variant="secondary" className="gap-1">
-          <CheckCircle2 className="size-3.5 text-green-700 dark:text-green-400" aria-hidden /> Paid
+          <CheckCircle2 className="size-3.5 text-farm" aria-hidden /> Paid
         </Badge>
       ) : r.status === 'failed' ? (
-        <span className="text-sm text-red-600 dark:text-red-400">{r.resultDesc ?? 'Not paid'}</span>
+        <span className="text-sm text-danger-strong">{r.resultDesc ?? 'Not paid'}</span>
       ) : (
-        <Badge variant="outline" className="gap-1 border-amber-500/50 text-amber-700 dark:text-amber-400">
+        <Badge variant="outline" className="gap-1 border-transparent bg-cta-soft text-warning-strong">
           <Hourglass className="size-3.5" aria-hidden /> Waiting
         </Badge>
       ),

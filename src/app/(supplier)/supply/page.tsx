@@ -15,9 +15,9 @@ import { requireUser } from '@/server/session';
 export const metadata = { title: 'My deliveries · TastyMaziwa' };
 
 const STATUS = {
-  pending: { label: 'Waiting', icon: Hourglass, className: 'text-amber-600 dark:text-amber-400' },
-  approved: { label: 'Approved', icon: CheckCircle2, className: 'text-green-700 dark:text-green-400' },
-  rejected: { label: 'Rejected', icon: XCircle, className: 'text-red-600 dark:text-red-400' },
+  pending: { label: 'Waiting', icon: Hourglass, className: 'text-warning-strong' },
+  approved: { label: 'Approved', icon: CheckCircle2, className: 'text-farm-strong' },
+  rejected: { label: 'Rejected', icon: XCircle, className: 'text-danger-strong' },
 } as const;
 
 /**
@@ -52,7 +52,7 @@ export default async function SupplyPage() {
         </CardHeader>
         <CardContent>
           {supplier.pricePerLitreCents == null && (
-            <p className="mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm">
+            <p className="mb-4 rounded-lg border border-cta bg-cta-soft px-3 py-2 text-sm">
               The shop hasn&apos;t set your price per litre yet. You can still record deliveries; they&apos;ll be
               approved once it is set.
             </p>
