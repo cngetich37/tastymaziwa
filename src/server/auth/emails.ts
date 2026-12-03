@@ -7,7 +7,7 @@ const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 /**
- * The churn logo and wordmark. A hosted PNG, because most mail apps block SVG
+ * The bottle logo and wordmark. A hosted PNG, because most mail apps block SVG
  * and inline (data:) images; if images are off, the wordmark still shows.
  * A table keeps the two side by side in Outlook too.
  */

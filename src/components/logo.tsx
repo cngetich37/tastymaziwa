@@ -13,8 +13,8 @@ const strokeClass: Record<LogoFill, string> = {
 };
 
 /**
- * The churn mark. Fixed brand colours, so it looks the same in both themes.
- * `detailed` adds the handles and lid rim: only for 48px and up.
+ * The milk-bottle mark. Fixed brand colours, so it looks the same in both themes.
+ * `detailed` adds the cap rim and finer proportions: only for 48px and up.
  */
 export function Logo({ className, detailed = false }: { className?: string; detailed?: boolean }) {
   return (

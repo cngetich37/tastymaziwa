@@ -24,17 +24,17 @@ const draw = (shapes: typeof LOGO_SHAPES) =>
 
 /**
  * `scale`: how much of the canvas the 32-unit logo grid fills. Maskable icons
- * keep the churn inside the 80% safe zone, since Android may crop to a circle.
- * Below 96px the simplified churn is used, since the details turn to mush.
+ * keep the bottle inside the 80% safe zone, since Android may crop to a circle.
+ * Below 96px the simplified bottle is used, since the details turn to mush.
  */
 function svg({ size, scale, rounded }: { size: number; scale: number; rounded: boolean }) {
   const glyph = size * scale;
   const offset = (size - glyph) / 2;
   const radius = rounded ? size * 0.22 : 0;
-  const churn = draw(size < 96 ? LOGO_SHAPES_SMALL : LOGO_SHAPES);
+  const bottle = draw(size < 96 ? LOGO_SHAPES_SMALL : LOGO_SHAPES);
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
   <rect width="${size}" height="${size}" rx="${radius}" fill="${BRAND.blue}"/>
-  <g transform="translate(${offset} ${offset}) scale(${glyph / 32})">${churn}</g>
+  <g transform="translate(${offset} ${offset}) scale(${glyph / 32})">${bottle}</g>
 </svg>`);
 }
 
